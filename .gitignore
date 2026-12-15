@@ -255,3 +255,7 @@ paket-files/
 __pycache__/
 *.pyc
 .csharpierrc
+
+# VSCode
+**/scripts/
+**/.vscode/

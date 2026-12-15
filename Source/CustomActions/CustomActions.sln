@@ -9,12 +9,21 @@ Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		1.4|Any CPU = 1.4|Any CPU
 		1.5|Any CPU = 1.5|Any CPU
+		1.7|Any CPU = 1.7|Any CPU
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.4|Any CPU.ActiveCfg = 1.4|Any CPU
 		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.4|Any CPU.Build.0 = 1.4|Any CPU
 		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.5|Any CPU.ActiveCfg = 1.5|Any CPU
 		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.5|Any CPU.Build.0 = 1.5|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.7|Any CPU.ActiveCfg = 1.7|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.1.7|Any CPU.Build.0 = 1.7|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

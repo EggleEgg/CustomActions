@@ -1,74 +1,83 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A470C84C-7ACB-45D2-BC21-963F8FE2F04A}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <Configurations>Debug;Release;1.4;1.5;1.7</Configurations>
+    <TargetFramework Condition="'$(Configuration)' == '1.4' or '$(Configuration)' == '1.5'">net472</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
     <RootNamespace>CustomActions</RootNamespace>
     <AssemblyName>CustomActions</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == '1.4|AnyCPU'">
     <OutputPath>..\..\1.4\Assemblies\</OutputPath>
     <DefineConstants>TRACE;v1_4</DefineConstants>
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == '1.5|AnyCPU'">
     <OutputPath>..\..\1.5\Assemblies\</OutputPath>
     <DefineConstants>TRACE;v1_5</DefineConstants>
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
-  <Choose>
-    <When Condition="'$(Configuration)|$(Platform)' == '1.4|AnyCPU'">
-      <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.4.*-*">
-          <ExcludeAssets>runtime</ExcludeAssets>
-        </PackageReference>
-        <Reference Include="TD_Find_Lib">
-          <HintPath>..\..\..\..\..\..\workshop\content\294100\2895299310\Assemblies\TD_Find_Lib.dll</HintPath>
-          <Private>False</Private>
-        </Reference>
-      </ItemGroup>
-    </When>
-    <When Condition="'$(Configuration)|$(Platform)' == '1.5|AnyCPU'">
-      <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.*-*">
-          <ExcludeAssets>runtime</ExcludeAssets>
-        </PackageReference>
-        <Reference Include="TD_Find_Lib">
-          <HintPath>..\..\..\..\..\..\workshop\content\294100\2895299310\1.5\Assemblies\TD_Find_Lib.dll</HintPath>
-          <Private>False</Private>
-        </Reference>
-      </ItemGroup>
-    </When>
-  </Choose>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'Release' or '$(Configuration)' == '1.7'">
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+    <DefineConstants Condition="'$(Configuration)' == 'Debug'">DEBUG;TRACE;v1_7</DefineConstants>
+    <DefineConstants Condition="'$(Configuration)' != 'Debug'">TRACE;v1_7</DefineConstants>
+    <Optimize Condition="'$(Configuration)' != 'Debug'">true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == '1.4'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.4.*-*">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <Reference Include="TD_Find_Lib">
+      <HintPath>..\..\..\..\..\..\workshop\content\294100\2895299310\Assemblies\TD_Find_Lib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == '1.5'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.*-*">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <Reference Include="TD_Find_Lib">
+      <HintPath>..\..\..\..\..\..\workshop\content\294100\2895299310\1.5\Assemblies\TD_Find_Lib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'Release' or '$(Configuration)' == '1.7'">
+    <Reference Include="Assembly-CSharp">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RimWorld">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorld.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TD_Find_Lib">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3529443295\1.7\Assemblies\TD_Find_Lib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="*">
+    <PackageReference Include="Lib.Harmony" Version="2.3.3">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="MedicalRecipesUtility.cs" />
-    <Compile Include="DesignatorsUtility.cs" />
-    <Compile Include="SearchEditorWindow.cs" />
-    <Compile Include="ActionsManagerWindow.cs" />
-    <Compile Include="QueryAction.cs" />
-    <Compile Include="CustomActionsGameComp.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SubAction.cs" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
 </Project>
