@@ -60,6 +60,12 @@ namespace CustomActions
             Scribe_Collections.Look(ref subactions, "subactions");
         }
 
+        public void ResetRuntimeState()
+        {
+            lastSearchTick = -1;
+            _action = null;
+        }
+
         public void DoAction()
         {
             if (!enabled || subactions.NullOrEmpty() || Find.TickManager.TicksGame - lastSearchTick < searchInterval * GenTicks.TicksPerRealSecond)

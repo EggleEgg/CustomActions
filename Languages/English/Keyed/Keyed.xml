@@ -17,6 +17,11 @@
     <CustomActions.NameForNewAction>Name for New Action</CustomActions.NameForNewAction>
     <CustomActions.NewFilter>New Filter</CustomActions.NewFilter>
     <CustomActions.NewTrigger>New Trigger</CustomActions.NewTrigger>
+    <CustomActions.ImportExport>Import / Export</CustomActions.ImportExport>
+    <CustomActions.Export>Export</CustomActions.Export>
+    <CustomActions.Import>Import</CustomActions.Import>
+    <CustomActions.ExportSuccess>Custom actions exported.</CustomActions.ExportSuccess>
+    <CustomActions.ImportSuccess>Custom actions imported.</CustomActions.ImportSuccess>
 
     <CustomActions.ClearBillStack>Clear Pawn's Billstack</CustomActions.ClearBillStack>
 </LanguageData>

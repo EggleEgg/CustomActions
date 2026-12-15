@@ -17,6 +17,11 @@
     <CustomActions.NameForNewAction>新操作的名称</CustomActions.NameForNewAction>
     <CustomActions.NewFilter>新过滤器</CustomActions.NewFilter>
     <CustomActions.NewTrigger>新触发器</CustomActions.NewTrigger>
+    <CustomActions.ImportExport>导入 / 导出</CustomActions.ImportExport>
+    <CustomActions.Export>导出</CustomActions.Export>
+    <CustomActions.Import>导入</CustomActions.Import>
+    <CustomActions.ExportSuccess>自定义操作已导出。</CustomActions.ExportSuccess>
+    <CustomActions.ImportSuccess>自定义操作已导入。</CustomActions.ImportSuccess>
 
     <CustomActions.ClearBillStack>清除手术清单</CustomActions.ClearBillStack>
 </LanguageData>

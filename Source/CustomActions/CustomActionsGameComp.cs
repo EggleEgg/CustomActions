@@ -12,6 +12,13 @@ namespace CustomActions
 
         public override void ExposeData() => Scribe_Collections.Look(ref actions, "actions");
 
-        public override void GameComponentTick() => actions.ForEach(action => action.DoAction());
+        public void ResetRuntimeState()
+        {
+            if (actions == null)
+                actions = new List<QueryAction>();
+            actions.ForEach(action => action.ResetRuntimeState());
+        }
+
+        public override void GameComponentTick() => actions?.ForEach(action => action.DoAction());
     }
 }

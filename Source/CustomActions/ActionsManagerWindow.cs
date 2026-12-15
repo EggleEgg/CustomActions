@@ -49,9 +49,11 @@ namespace CustomActions
             var addRow = new WidgetRow(addRect.x, addRect.y);
             if (addRow.ButtonIcon(FindTex.GreyPlus))
                 PopUpCreateAction();
+            if (Widgets.ButtonText(addRect.RightPartPixels(120f), "CustomActions.ImportExport".Translate()))
+                OpenImportExportMenu();
 
             inRect.yMin = titleRect.yMax + Listing.DefaultGap;
-            inRect.yMax -= Listing.DefaultGap;
+            inRect.yMax -= 30;
             var ls = new Listing_StandardIndent();
             var width = inRect.width - 16f;
             ls.BeginScrollView(inRect, ref scrollPosition, new Rect(0f, 0f, width, scrollViewHeight));
@@ -166,6 +168,18 @@ namespace CustomActions
         {
             Find.WindowStack.Add(
                 new Dialog_Name("CustomActions.NewAction".Translate(), name => comp.actions.Add(new QueryAction() { label = name }), "CustomActions.NameForNewAction".Translate())
+            );
+        }
+
+        private void OpenImportExportMenu()
+        {
+            Find.WindowStack.Add(
+                new FloatMenu(
+                    [
+                        new FloatMenuOption("CustomActions.Export".Translate(), () => Find.WindowStack.Add(new Dialog_ExportActions())),
+                        new FloatMenuOption("CustomActions.Import".Translate(), () => Find.WindowStack.Add(new Dialog_ImportActions()))
+                    ]
+                )
             );
         }
 

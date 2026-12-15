@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>Custom Actions</name>
+	<name>Custom Actions - Forked</name>
 	<author>localghost</author>
 	<supportedVersions>
 		<li>1.4</li>
@@ -52,7 +52,37 @@
 			</li>
 		</v1.7>
 	</modDependenciesByVersion>
-	<description></description>
+	<description>
+<![CDATA[[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3131770055]Original mod by zeus/localghost-mod[/url]
+[h2]Description:[/h2]
+
+Create periodic actions such as blood donation or chopping woods when needed.
+
+[h2]Features[/h2]
+Click on the mainbutton named "Action" to get started.
+
+After you create a new search, you can click on the edit icon on the left to edit actions to the filtered things. Click "Add Sub-action" to add some actions. If you want to remove the sub-action, just click on it.
+
+[h3]Actions[/h3]
+Support actions: Harvest, Mine, Deconstruct, Haul, Tame, Hunt, Strip, Cancel, HaulUrgently, FinishOff (from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=761421485]AllowTool[/url]), Capture (from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2582758172]Capture Them[/url]), Increase quality (from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2904429048]Easy Upgrades[/url]), and Medical Bills.
+
+An action can consist of several sub-actions, which will be performed on filtered things in the order of sub-actions. For example, an action consists of ("Clear Billstack", "extract hemogen pack") will first clear the bills for all filtered pawns, then add the bill on them.
+
+The enabled action will run in a loop. You can set the interval of the loop (for example, blood donation, or harvest harvestable bushes every day). Some options of the action are the same as the ones in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2895301341]Custom Alerts[/url].
+
+Before trying to add a medical bill, it will check if the target has the same bill already, or cannot be performed the operation (already has the implant, or does not have the body part).
+
+[h2]Performance[/h2]
+Searches and actions are processed at regular interval (default: a day). Unless you set the intervals to be TOO small, this process should not be slow. Also, set up the filters to be smart (do not search for all the things when you only want to harvest the ambrosia plants). See [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2895299310]TD Find Lib[/url] for more details.
+
+[h2]TD Find Lib[/h2]
+This mod uses the framework mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2895299310]TD Find Lib[/url] to allow filters to find what you want to act on. For more details, check out that mod page.
+
+[h2]Credits[/h2]
+This mod is inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2895301341]Custom Alerts[/url] by Uuugggg and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=715565262]Colony Manager[/url] by Fluffy.
+
+[url=https://github.com/EggleEgg/CustomActions]Source code[/url]]]>
+	</description>
 	<loadAfter>
 		<li>brrainz.harmony</li>
 		<li>Uuugggg.TDFindLib</li>
